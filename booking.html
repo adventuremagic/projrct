@@ -1,0 +1,156 @@
+<body>
+    <div class="overlay"></div>
+    <div class="container">
+        <form action="https://formspree.io/f/xjkebrwy" method="POST" class="booking-form">
+            <h1>Ticket Booking</h1>
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your Name">
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com">
+
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" name="mobile" required pattern="[0-9]{10}" inputmode="numeric"
+                placeholder="10-digit Mobile Number">
+
+            <label for="place">Select Place</label>
+            <select id="place" name="place" required>
+                <option value="">-- Select Place --</option>
+                <option value="Ooty" data-price="200">Ooty - ₹200</option>
+                <option value="Madurai" data-price="150">Madurai - ₹150</option>
+                <option value="Mahabalipuram" data-price="250">Mahabalipuram - ₹250</option>
+            </select>
+
+            <label for="tickets">Number of Tickets</label>
+            <input type="number" id="tickets" name="tickets" min="1" value="1" required>
+
+            <label for="totalAmount">Total Amount (₹)</label>
+            <input type="text" id="totalAmount" name="total_amount" readonly>
+
+            <label for="ticketNumber">Ticket Number</label>
+            <input type="text" name="ticket_number" id="ticketNumber" readonly>
+
+            <button type="submit">Book Ticket 🎟️</button>
+        </form>
+    </div>
+
+   <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const placeSelect = document.getElementById("place");
+        const ticketsInput = document.getElementById("tickets");
+        const totalAmountField = document.getElementById("totalAmount");
+        const ticketNumberField = document.getElementById("ticketNumber");
+
+        let ticketPrice = 0;
+
+        function generateTicketNumbers(count) {
+            const ticketNumbers = [];
+            for (let i = 0; i < count; i++) {
+                const number = "TN" + Math.floor(100000 + Math.random() * 900000);
+                ticketNumbers.push(number);
+            }
+            return ticketNumbers;
+        }
+
+        function updateAmountAndTickets() {
+            const tickets = parseInt(ticketsInput.value) || 0;
+            const total = tickets * ticketPrice;
+            totalAmountField.value = new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR'
+            }).format(total);
+
+            const ticketNumbers = generateTicketNumbers(tickets);
+            ticketNumberField.value = ticketNumbers.join(", ");
+        }
+
+        placeSelect.addEventListener("change", () => {
+            ticketPrice = parseInt(placeSelect.selectedOptions[0].dataset.price) || 0;
+            updateAmountAndTickets();
+        });
+
+        ticketsInput.addEventListener("input", updateAmountAndTickets);
+    });
+</script>
+
+    <style>
+        body,
+        html {
+            margin: 0;
+            height: 100%;
+            font-family: 'Segoe UI', sans-serif;
+            background: url('https://img.freepik.com/premium-photo/beautiful-woman-with-airplane-tickets-hand-smiling-isolated-blue_97712-4135.jpg?semt=ais_hybrid&w=740&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: #ffffff;
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .booking-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            padding: 30px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .booking-form h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #00ffd5;
+            text-shadow: 2px 2px 10px #000;
+        }
+
+        .booking-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .booking-form input,
+        .booking-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .booking-form button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            background: #00ffd5;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .booking-form button:hover {
+            background: #00bfa6;
+            color: #fff;
+        }
+    </style>
+</body>
